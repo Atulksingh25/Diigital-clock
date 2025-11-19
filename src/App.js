@@ -1,6 +1,6 @@
    import React from 'react';
    
-import Rating from './Rating.js'
+import ProgressBar from './ProgressBar.js'
 import './App.css'; // Assuming you have an App.css file for styling
   
 function App() {
@@ -8,7 +8,7 @@ function App() {
 
   return (
     <div className="App">
-      <EmojiPicker />
+      <ProgressBar />
     </div>  
   );
 } 
