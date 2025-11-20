@@ -1,45 +1,88 @@
-import React, { useState } from "react";
-import "./App.css";
+import { useState } from "react";
 
-const moviesList = [
-  { id: 1, title: "Inception" },
-  { id: 2, title: "Interstellar" },
-  { id: 3, title: "The Dark Knight" },
-];
+export default function App() {
+  const [movie, setMovie] = useState("");
+  const [name, setName] = useState("");
+  const [tickets, setTickets] = useState(1);
+  const [bookings, setBookings] = useState([]);
 
-function App() {
-  const [ratings, setRatings] = useState({});
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  const handleRating = (movieId, star) => {
-    setRatings({ ...ratings, [movieId]: star });
+    const newBooking = {
+      id: Date.now(),
+      movie,
+      name,
+      tickets
+    };
+
+    setBookings([...bookings, newBooking]);
+
+    setMovie("");
+    setName("");
+    setTickets(1);
   };
 
   return (
-    <div className="app">
-      <h1>🎬 Movie Rating App</h1>
+    <div style={{ padding: "20px", maxWidth: "400px" }}>
+      <h2>🎬 Movie Booking App</h2>
 
-      {moviesList.map((movie) => (
-        <div key={movie.id} className="movie-card">
-          <h2>{movie.title}</h2>
+      {/* Booking Form */}
+      <form onSubmit={handleSubmit}>
+        <label> Select Movie: </label>
+        <select
+          value={movie}
+          onChange={(e) => setMovie(e.target.value)}
+          required
+        >
+          <option value="">Choose Movie</option>
+          <option value="Avengers">Avengers</option>
+          <option value="KGF 2">KGF 2</option>
+          <option value="Interstellar">Interstellar</option>
+          <option value="RRR">RRR</option>
+        </select>
 
-          {/* Stars */}
-          <div className="stars">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <span
-                key={star}
-                className={star <= (ratings[movie.id] || 0) ? "filled" : ""}
-                onClick={() => handleRating(movie.id, star)}
-              >
-                ★
-              </span>
-            ))}
-          </div>
+        <br /><br />
 
-          <p>Your Rating: {ratings[movie.id] || "Not Rated"}</p>
+        <label>Your Name: </label>
+        <input
+          type="text"
+          placeholder="Enter Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
+
+        <br /><br />
+
+        <label>No. of Tickets: </label>
+        <input
+          type="number"
+          min="1"
+          value={tickets}
+          onChange={(e) => setTickets(Number(e.target.value))}
+        />
+
+        <br /><br />
+
+        <button type="submit">Book Now</button>
+      </form>
+
+      <hr />
+
+      {/* Booking List */}
+      <h3>📄 Your Bookings</h3>
+
+      {bookings.length === 0 && <p>No bookings yet...</p>}
+
+      {bookings.map((b) => (
+        <div key={b.id} style={{ marginBottom: "10px", border: "1px solid #ccc", padding: "10px" }}>
+          <p><strong>Movie:</strong> {b.movie}</p>
+          <p><strong>Name:</strong> {b.name}</p>
+          <p><strong>Tickets:</strong> {b.tickets}</p>
         </div>
       ))}
     </div>
   );
 }
-
-export default App;
+// Exports the App component to be used in other files (e.g., index.js)
