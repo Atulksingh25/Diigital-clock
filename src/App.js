@@ -1,6 +1,6 @@
    import React from 'react';
    
-import ProgressBar from './ProgressBar.js'
+import ColorChanger from './ColorChanger.js'
 import './App.css'; // Assuming you have an App.css file for styling
   
 function App() {
