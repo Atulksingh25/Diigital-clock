@@ -1,24 +1,38 @@
-import React from "react";
-import Weather from "./Weather";
+import React, { useState, useEffect } from "react";
 
 function App() {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    // Clock update every 1 second
+    const interval = setInterval(() => {
+      setTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval); // cleanup
+  }, []);
+
   return (
     <div style={styles.container}>
-      <h1 style={styles.heading}>🌤 Weather App</h1>
-      <Weather />
+      <h1 style={styles.clock}>{time.toLocaleTimeString()}</h1>
     </div>
   );
 }
 
 const styles = {
   container: {
-    textAlign: "center",
-    fontFamily: "Arial",
-    padding: "40px",
+    height: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    background: "#111",
   },
-  heading: {
-    marginBottom: "20px",
+  clock: {
+    color: "#00ffea",
+    fontSize: "60px",
+    fontFamily: "monospace",
   },
 };
 
 export default App;
+ 
